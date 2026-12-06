@@ -38,7 +38,10 @@ const wide = (i: number) => i % 4 === 0 || i % 4 === 3;
             <p>{p.summary}</p>
             <p class="stack">{p.techs.join(', ')}</p>
           </div>
-          {p.github && <a class="pill" href={p.github} target="_blank" rel="noopener">View code</a>}
+          <div class="links">
+            {p.live && <a class="pill" href={p.live} target="_blank" rel="noopener">Open site</a>}
+            {p.github && <a class="pill" href={p.github} target="_blank" rel="noopener">View code</a>}
+          </div>
         </article>
       ))}
     </div>
@@ -78,6 +81,7 @@ const wide = (i: number) => i % 4 === 0 || i % 4 === 3;
   .row p { font-size: 15px; color: var(--muted); margin-top: 4px; max-width: 46em; }
   .row .stack { font-size: 13px; }
   .row .pill { background: var(--bg); flex: none; }
+  .row .links { display: flex; gap: 8px; flex: none; }
   .center { text-align: center; margin-top: 28px; }
   @media (max-width: 900px) {
     .grid { grid-template-columns: 1fr 1fr; }
