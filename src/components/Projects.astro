@@ -1,96 +1,85 @@
 ---
 import { projects } from '../data/site';
-const featured = projects.filter((p) => p.featured);
-const rest = projects.filter((p) => !p.featured);
-// First and fourth tiles are wide, which gives the grid its rhythm.
-const wide = (i: number) => i % 4 === 0 || i % 4 === 3;
+
+const live = projects.filter((p) => p.live);
+const rest = projects.filter((p) => !p.live);
+const host = (url: string) => new URL(url).host;
+const shot = (url: string) => `/shots/${host(url).split('.')[0]}.webp`;
 ---
-<section class="section" id="projects">
+<section class="section" id="apps">
   <div class="inner">
     <div class="head">
-      <h2 class="heading">Things I've built.</h2>
-      <p class="subheading">{projects.length} projects across web apps, machine learning and systems.</p>
+      <h2>Apps you can try</h2>
+      <p>{live.length} apps I designed, built and run myself. Each one is live on its own site, and the code is on GitHub.</p>
     </div>
 
-    <div class="grid">
-      {featured.map((p, i) => (
-        <article class:list={['tile', { wide: wide(i) }]}>
-          <div>
-            <h3>{p.title}</h3>
-            <p>{p.summary}</p>
-          </div>
-          <div class="foot">
-            <div class="tags">{p.techs.map((t) => <span class="pill">{t}</span>)}</div>
+    <ul class="apps">
+      {live.map((p) => (
+        <li class="app">
+          <a class="shot" href={p.live} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src={shot(p.live!)} alt="" width="1440" height="900" loading="lazy" decoding="async" />
+          </a>
+          <div class="body">
+            <h3><a href={p.live} target="_blank" rel="noopener">{p.title}</a></h3>
+            <p class="sum">{p.summary}</p>
+            <p class="techs">{p.techs.join(', ')}</p>
             <div class="go">
-              {p.live && <a class="btn primary small" href={p.live} target="_blank" rel="noopener">Open site</a>}
-              {p.github && <a class="btn ghost small" href={p.github} target="_blank" rel="noopener">View code</a>}
+              <a class="link" href={p.live} target="_blank" rel="noopener"><span class="live"></span>{host(p.live!)}</a>
+              {p.github && <a class="link code" href={p.github} target="_blank" rel="noopener">Code</a>}
             </div>
           </div>
-        </article>
+        </li>
       ))}
-    </div>
+    </ul>
 
-    <div class="more" id="more" hidden>
-      {rest.map((p) => (
-        <article class="row">
-          <div>
-            <h3>{p.title}</h3>
-            <p>{p.summary}</p>
-            <p class="stack">{p.techs.join(', ')}</p>
-          </div>
-          <div class="links">
-            {p.live && <a class="pill" href={p.live} target="_blank" rel="noopener">Open site</a>}
-            {p.github && <a class="pill" href={p.github} target="_blank" rel="noopener">View code</a>}
-          </div>
-        </article>
-      ))}
-    </div>
-    <div class="center">
-      <button class="btn ghost" id="more-btn" aria-expanded="false" aria-controls="more">Show {rest.length} more projects</button>
+    <div class="more">
+      <h3 class="more-title">Other projects</h3>
+      <p class="more-sub">Machine learning, databases and tools from school and side work.</p>
+      <ul>
+        {rest.map((p) => (
+          <li>
+            <div>
+              <p class="name">{p.title}</p>
+              <p class="sum">{p.summary}</p>
+            </div>
+            <p class="techs">{p.techs.join(', ')}</p>
+            <div class="go">{p.github && <a class="link" href={p.github} target="_blank" rel="noopener">Code</a>}</div>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
 
-<script>
-  const btn = document.getElementById('more-btn')!;
-  const more = document.getElementById('more')!;
-  const closed = btn.textContent!;
-  btn.addEventListener('click', () => {
-    more.hidden = !more.hidden;
-    btn.setAttribute('aria-expanded', String(!more.hidden));
-    btn.textContent = more.hidden ? closed : 'Show fewer projects';
-  });
-</script>
-
 <style>
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .tile { background: var(--surface); border-radius: 24px; padding: clamp(22px, 3vw, 32px); min-height: 280px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-  .tile.wide { grid-column: span 2; }
-  h3 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
-  .tile p { font-size: 16px; line-height: 1.5; color: var(--muted); margin-top: 10px; max-width: 34em; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tags .pill { background: var(--bg); }
-  .go { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
-  .btn.small { height: 36px; padding: 0 16px; font-size: 14px; }
+  .apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .app { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .shot { display: block; border-bottom: 1px solid var(--line); overflow: hidden; background: var(--bg); }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .app:hover .shot img { transform: scale(1.03); }
+  .body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+  h3 { font-size: 21px; }
+  h3 a:hover { color: var(--accent); }
+  .sum { font-size: 15px; line-height: 1.55; }
+  .techs { font-size: 13.5px; color: var(--muted); }
+  .go { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 14px; }
+  .go .link { display: inline-flex; align-items: center; gap: 8px; }
+  .code { color: var(--muted); }
+  .code:hover { color: var(--accent); }
 
-  .more { margin-top: 16px; border-radius: 24px; background: var(--surface); padding: 6px clamp(18px, 3vw, 32px); }
-  .more[hidden] { display: none; }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; }
-  .row + .row { border-top: 1px solid var(--line); }
-  .row h3 { font-size: 19px; }
-  .row p { font-size: 15px; color: var(--muted); margin-top: 4px; max-width: 46em; }
-  .row .stack { font-size: 13px; }
-  .row .pill { background: var(--bg); flex: none; }
-  .row .links { display: flex; gap: 8px; flex: none; }
-  .center { text-align: center; margin-top: 28px; }
-  @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr 1fr; }
-    .tile.wide { grid-column: span 2; }
-  }
-  @media (max-width: 620px) {
-    .grid { grid-template-columns: 1fr; }
-    .tile.wide { grid-column: auto; }
-    .tile { min-height: 0; }
-    .row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .more { margin-top: clamp(48px, 6vw, 72px); }
+  .more-title { font-size: clamp(22px, 2.4vw, 26px); }
+  .more-sub { color: var(--muted); margin-top: 6px; }
+  .more ul { margin-top: 20px; border-top: 1px solid var(--line); }
+  .more li { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 70px; gap: 6px 28px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .name { font-weight: 600; }
+  .more .sum { color: var(--muted); margin-top: 2px; }
+  .more .go { margin: 0; padding: 0; justify-content: flex-end; }
+
+  @media (max-width: 1000px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .apps { grid-template-columns: 1fr; }
+    .more li { grid-template-columns: 1fr; }
+    .more .go { justify-content: flex-start; }
   }
 </style>

@@ -1,12 +1,12 @@
 export const profile = {
   name: 'Shyam Makwana',
-  role: 'Full-stack software engineer',
+  role: 'Software engineer',
+  company: 'Bolster AI',
   email: 'hello@shyammakwana.com',
   resume: '/docs/Resume.pdf',
-  about: [
-    "I'm a full-stack software engineer at Bolster AI. I hold a Master of Science in Computer Science from Indiana University Bloomington and a gold medal in Information Technology from Dharmsinh Desai University.",
-    'I like building things end to end: secure banking systems, machine learning models, network protocols and booking platforms. I enjoy learning new technology and turning it into something people can use.',
-  ],
+  github: 'https://github.com/Shyam-Makwana',
+  linkedin: 'https://www.linkedin.com/in/shyammakwana',
+  description: 'Shyam Makwana is a software engineer at Bolster AI who builds backend systems and web apps. MS in Computer Science from Indiana University.',
   socials: [
     { label: 'GitHub', url: 'https://github.com/Shyam-Makwana' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/shyammakwana' },
@@ -18,27 +18,47 @@ export const profile = {
 
 export interface Role {
   company: string;
-  short?: string;
   role: string;
   start: string;
-  end: string;
-  months: number;
+  end?: string;
+  summary?: string;
+  techs?: string[];
+  student?: boolean;
   url?: string;
   docs?: { label: string; href: string }[];
 }
 
+// Dates are 'YYYY-MM'. No end means current.
 export const roles: Role[] = [
-  { company: 'Bolster AI', role: 'Software Engineer', start: 'Jun 2024', end: 'Present', months: 29, url: 'https://bolster.ai' },
-  { company: 'Synopsys Inc.', short: 'Synopsys', role: 'Software Engineer Intern', start: 'May 2023', end: 'Aug 2023', months: 4, url: 'https://www.synopsys.com/' },
-  { company: 'Indiana University Bloomington', short: 'Indiana University', role: 'Graduate Associate Instructor', start: 'Aug 2022', end: 'May 2024', months: 21, url: 'https://luddy.indiana.edu/' },
   {
-    company: 'Indian Space Research Organisation (ISRO)', short: 'ISRO', role: 'Software Engineer Intern', start: 'Dec 2021', end: 'Mar 2022', months: 4, url: 'https://www.isro.gov.in/',
+    company: 'Bolster AI', role: 'Software Engineer', start: '2024-06', url: 'https://bolster.ai',
+    summary: "I design and maintain the APIs and backend services behind Bolster's cybersecurity platform, which finds phishing and scam sites and gets them taken down.",
+    techs: ['TypeScript', 'Python', 'Rust', 'AWS', 'Elasticsearch'],
+  },
+  {
+    company: 'Synopsys', role: 'Software Engineer Intern', start: '2023-05', end: '2023-08', url: 'https://www.synopsys.com/',
+    summary: 'Built a full stack dashboard for the cybersecurity team that shows how 250+ internet circuits are used, with charts and maps.',
+    techs: ['React', 'TypeScript', 'Python', 'Flask', 'Docker'],
+  },
+  {
+    company: 'Indiana University Bloomington', role: 'Graduate Associate Instructor', start: '2022-08', end: '2024-05', url: 'https://luddy.indiana.edu/',
+    summary: 'Taught labs and graded for computer science courses while doing my master’s. Named TA of the Year.',
+  },
+  {
+    company: 'Indian Space Research Organisation (ISRO)', role: 'Software Engineer Intern', start: '2021-12', end: '2022-03', url: 'https://www.isro.gov.in/',
+    summary: 'Built a network monitoring web app for the cybersecurity team on my own, with live analytics and device setup.',
+    techs: ['React', 'Python', 'C++', 'MySQL'],
     docs: [{ label: 'Certificate', href: '/docs/ISRO_Certificate.pdf' }, { label: 'Project report', href: '/docs/ISRO_Project_Report.pdf' }],
   },
-  { company: 'Four Clowns', role: 'Software Engineer Intern', start: 'May 2021', end: 'Jul 2022', months: 14, docs: [{ label: 'Certificate', href: '/docs/FourClowns_Certificate.pdf' }] },
-  { company: 'Institution of Electronics and Telecommunication Engineers (IETE)', short: 'IETE', role: "Member of Students' Forum", start: 'Dec 2019', end: 'Nov 2021', months: 23, url: 'https://www.iete.org/' },
   {
-    company: 'CodeChef DDU Chapter', short: 'CodeChef DDU', role: 'Executive Team Member', start: 'Feb 2019', end: 'Jun 2021', months: 28, url: 'https://www.linkedin.com/company/codechef-ddu-chapter/',
+    company: 'Four Clowns', role: 'Software Engineer Intern', start: '2021-05', end: '2022-07',
+    summary: 'Built customer facing e-commerce pages and cut page load times by 15%.',
+    techs: ['React', 'Redux', 'Java', 'Spring Boot'],
+    docs: [{ label: 'Certificate', href: '/docs/FourClowns_Certificate.pdf' }],
+  },
+  { company: 'Institution of Electronics and Telecommunication Engineers (IETE)', role: "Member of Students' Forum", start: '2019-12', end: '2021-11', url: 'https://www.iete.org/', student: true },
+  {
+    company: 'CodeChef DDU Chapter', role: 'Executive Team Member', start: '2019-02', end: '2021-06', url: 'https://www.linkedin.com/company/codechef-ddu-chapter/', student: true,
     docs: [{ label: 'Certificate', href: '/docs/CodeChef_DDU_Chapter_Certificate.pdf' }],
   },
 ];
@@ -78,21 +98,12 @@ export const projects: Project[] = [
 ];
 
 export const skills = [
-  { title: 'Core', items: ['Full-stack web development', 'Software engineering', 'Data structures and algorithms', 'Artificial intelligence', 'Machine learning', 'Competitive programming', 'Databases'] },
-  { title: 'Languages', items: ['Python', 'Java', 'C', 'C++', 'C#', 'R', 'HTML', 'CSS', 'JavaScript', 'SQL', 'PL/SQL', 'Verilog', 'Prolog', 'Assembly', 'LaTeX'] },
-  { title: 'Frameworks and libraries', items: ['React', 'Node.js', 'Angular', 'Vue', 'Django', 'Spring Boot', 'Spring MVC', '.NET Core', 'ASP.NET', 'Hibernate', 'JSP', 'Servlets', 'JUnit', 'GraphQL', 'Bootstrap', 'jQuery', 'MUI', 'Express', 'AJAX', 'NumPy', 'Pandas', 'SciPy', 'TensorFlow'] },
-  { title: 'Software and tools', items: ['Docker', 'Kubernetes', 'Jenkins', 'Git', 'GitHub Actions', 'Jira', 'Postman', 'Linux', 'Wireshark', 'Colab', 'Anaconda', 'VS Code', 'IntelliJ IDEA', 'PyCharm', 'Eclipse', 'NetBeans', 'Packet Tracer'] },
-  { title: 'Databases and cloud', items: ['MySQL', 'Postgres', 'MongoDB', 'Neo4j', 'Microsoft SQL Server', 'Oracle', 'AWS', 'Azure', 'Firebase', 'Netlify', 'Render', 'Heroku', 'GitHub Pages'] },
+  { title: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'Rust', 'Go', 'C++', 'SQL'] },
+  { title: 'Backend', items: ['Node.js', 'NestJS', 'Hono', 'Flask', 'Django', 'Spring Boot', 'GraphQL', 'REST APIs'] },
+  { title: 'Frontend', items: ['React', 'Astro', 'HTML and CSS', 'D3', 'Leaflet'] },
+  { title: 'Data and cloud', items: ['Postgres', 'MySQL', 'Elasticsearch', 'MongoDB', 'AWS', 'Cloudflare Workers', 'Docker', 'CI/CD'] },
+  { title: 'Machine learning', items: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy'] },
 ];
-
-// Skills shown in the orbit. Ring 0 is the centre ring.
-export const orbitSkills = [
-  { label: 'Python', ring: 0 }, { label: 'JavaScript', ring: 0 }, { label: 'Java', ring: 0 }, { label: 'C++', ring: 0 },
-  { label: 'React', ring: 1 }, { label: 'Node.js', ring: 1 }, { label: 'Django', ring: 1 }, { label: 'GraphQL', ring: 1 }, { label: 'Spring Boot', ring: 1 },
-  { label: 'MySQL', ring: 2 }, { label: 'MongoDB', ring: 2 }, { label: 'AWS', ring: 2 }, { label: 'Postgres', ring: 2 },
-  { label: 'Docker', ring: 3 }, { label: 'Kubernetes', ring: 3 }, { label: 'Git', ring: 3 }, { label: 'TensorFlow', ring: 3 },
-];
-export const skillRings = ['Language', 'Framework', 'Database and cloud', 'Tool'];
 
 export const education = [
   {
@@ -112,8 +123,8 @@ export const education = [
 ];
 
 export const nav = [
-  { label: 'Work', href: '#work' },
-  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Apps', href: '#apps' },
   { label: 'Skills', href: '#skills' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
