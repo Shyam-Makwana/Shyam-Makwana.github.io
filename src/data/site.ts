@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Shyam Makwana',
   role: 'Full-stack software engineer',
-  email: 'makwanashyam6@gmail.com',
+  email: 'hello@shyammakwana.com',
   resume: '/docs/Resume.pdf',
   about: [
     "I'm a full-stack software engineer at Bolster AI. I hold a Master of Science in Computer Science from Indiana University Bloomington and a gold medal in Information Technology from Dharmsinh Desai University.",
