@@ -6,7 +6,7 @@ const current = roles[0];
 const liveApps = projects.filter((p) => p.live);
 const host = (url: string) => new URL(url).host;
 const shot = (url: string) => `/shots/${host(url).split('.')[0]}.webp`;
-const stack = ['CyberBank', 'Pokédex', 'Corona Map'].map((t) => liveApps.find((p) => p.title === t)!);
+const stack = ['CyberBank', 'BookEasy', 'FoodSaver'].map((t) => liveApps.find((p) => p.title === t)!);
 const masters = education[0];
 ---
 <section class="hero" id="top">
