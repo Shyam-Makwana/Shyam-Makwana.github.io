@@ -36,7 +36,7 @@ export const roles: Role[] = [
     techs: ['TypeScript', 'Python', 'Rust', 'AWS', 'Elasticsearch'],
   },
   {
-    company: 'Synopsys', role: 'Software Engineer Intern', start: '2023-05', end: '2023-08', url: 'https://www.synopsys.com/',
+    company: 'Synopsys', role: 'Software Engineer Intern', start: '2023-05', end: '2023-12', url: 'https://www.synopsys.com/',
     summary: 'Built a full stack dashboard for the cybersecurity team that shows how 250+ internet circuits are used, with charts and maps.',
     techs: ['React', 'TypeScript', 'Python', 'Flask', 'Docker'],
   },
@@ -51,7 +51,7 @@ export const roles: Role[] = [
     docs: [{ label: 'Certificate', href: '/docs/ISRO_Certificate.pdf' }, { label: 'Project report', href: '/docs/ISRO_Project_Report.pdf' }],
   },
   {
-    company: 'Four Clowns', role: 'Software Engineer Intern', start: '2021-05', end: '2022-07',
+    company: 'Four Clowns', role: 'Software Engineer Intern', start: '2021-05', end: '2021-07',
     summary: 'Built customer facing e-commerce pages and cut page load times by 15%.',
     techs: ['React', 'Redux', 'Java', 'Spring Boot'],
     docs: [{ label: 'Certificate', href: '/docs/FourClowns_Certificate.pdf' }],
