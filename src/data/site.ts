@@ -3,7 +3,7 @@ export const profile = {
   role: 'Software engineer',
   company: 'Bolster AI',
   email: 'hello@shyammakwana.com',
-  resume: '/docs/Resume.pdf',
+  resume: 'https://resume.shyammakwana.com',
   github: 'https://github.com/Shyam-Makwana',
   linkedin: 'https://www.linkedin.com/in/shyammakwana',
   description: 'Shyam Makwana is a software engineer at Bolster AI who builds backend systems and web apps. MS in Computer Science from Indiana University.',
